@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeSphere | Statistics</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="statistics-page">
+
+<header>
+    <img src="{{ url_for('static', filename='logo.webp') }}"
+         alt="College Logo">
+    <div class="college-info">
+        <h3>PSN INSTITUTE OF HIGHER EDUCATION AND RESEARCH</h3>
+        <p>Student Result Statistics</p>
+    </div>
+</header>
+
+
+<main>
+    <div class="statistics-container">
+
+        <h2>GradeSphere Statistics</h2>
+        <p class="statistics-subtitle">Academic Performance Overview</p>
+
+        <div class="statistics-grid">
+
+            <div class="stat-card">
+                <h3>Total Registered Students</h3>
+                <p class="stat-number">{{ total_students }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Result Records</h3>
+                <p class="stat-number">{{ total_results }}</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Marks</h3>
+                <p class="stat-number">{{ average_marks }} <span>/ 100</span></p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Students With Results</h3>
+                <p class="stat-number">{{ students_with_results }}</p>
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="statistics-back">
+            Back to Admin Dashboard
+        </a>
+
+    </div>
+</main>
+
+</body>
+</html>

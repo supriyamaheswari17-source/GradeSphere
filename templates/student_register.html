@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration | GradeSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>GradeSphere</h1>
+    <h2>Student Registration</h2>
+
+    <form action="/student-register" method="POST">
+        <input type="text" name="register_no"
+               placeholder="Register Number" required>
+
+        <input type="text" name="name"
+               placeholder="Student Name" required>
+
+        <input type="password" name="password"
+               placeholder="Create Password" required>
+
+        <input type="text" name="department"
+               placeholder="Department" required>
+
+        <input type="number" name="year"
+               placeholder="Year of Study" min="1" max="4" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+</body>
+</html>

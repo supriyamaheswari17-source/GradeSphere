@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeSphere Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-dashboard-page">
+
+    <header class="admin-header">
+        <h1>GradeSphere</h1>
+        <span>ADMIN PORTAL</span>
+    </header>
+
+    <main class="admin-main">
+
+        <section class="admin-welcome">
+            <h2>Admin Dashboard</h2>
+            <h3>Welcome, Administrator!</h3>
+            <p>Manage student academic results and records from one place.</p>
+        </section>
+
+        <section class="admin-menu">
+
+            <h3>Student Result Management</h3>
+
+            <a href="/add-result">01. Add Student Results</a>
+
+            <a href="{{ url_for('edit_result') }}">02. Edit Student Result</a>
+
+            <a href="{{ url_for('delete_result_page') }}">03. Delete Student Result</a>
+
+            <a href="{{ url_for('view_results') }}">04. View All Student Results</a>
+
+            <a href="{{ url_for('statistics') }}">05. Student Result Statistics</a>
+
+            <a href="{{ url_for('view_students') }}">06. View All Registered Students</a>
+
+            <h3 class="account-heading">Account Management</h3>
+
+            <a href="{{ url_for('admin_profile') }}">07. Admin Profile</a>
+
+            <a href="{{ url_for('admin_change_password') }}">08. Change Admin Password</a>
+
+            <a href="/admin-logout" class="admin-logout">09. Logout</a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

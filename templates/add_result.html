@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Results | GradeSphere</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="add-result-page">
+
+    <h1>GradeSphere</h1>
+    <h2>Admin Result Management</h2>
+
+    <form action="/add-result" method="POST">
+
+        <input type="text"
+               name="register_no"
+               placeholder="Student Register Number"
+               required>
+
+        <input type="text"
+               name="subject"
+               placeholder="Subject Name"
+               required>
+
+        <input type="number"
+               name="marks"
+               placeholder="Marks Obtained"
+               min="0"
+               max="100"
+               required>
+
+        <input type="number"
+               name="semester"
+               placeholder="Semester"
+               min="1"
+               max="8"
+               required>
+
+        <button type="submit">Save Result</button>
+
+    </form>
+
+    <a href="/admin-dashboard">Back to Dashboard</a>
+
+</body>
+</html>

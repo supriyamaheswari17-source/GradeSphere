@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeSphere | Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <h1>GradeSphere</h1>
+        <span>Student Academic Portal</span>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="student-welcome">
+            <h2>Welcome, {{ student[1] }}!</h2>
+            <p>Your Academic Dashboard</p>
+        </section>
+
+        <section class="student-details">
+
+            <div class="detail-card">
+                <h3>Register Number</h3>
+                <p>{{ student[0] }}</p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Department</h3>
+                <p>{{ student[2] }}</p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Year</h3>
+                <p>{{ student[3] }}</p>
+            </div>
+
+        </section>
+
+        
+<section class="results-section">
+
+    <h2>My Academic Results</h2>
+
+    {% if semesters %}
+
+        {% for semester, semester_results in semesters.items() %}
+
+        <h3 class="semester-heading">Semester {{ semester }}</h3>
+
+        <div class="table-container">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Maximum Marks</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% set totals = namespace(obtained=0, maximum=0) %}
+
+                    {% for result in semester_results %}
+
+                    {% set totals.obtained = totals.obtained + (result[1]|float) %}
+                    {% set totals.maximum = totals.maximum + (result[2]|float) %}
+
+                    <tr>
+                        <td>{{ result[0] }}</td>
+                        <td>{{ result[1] }}</td>
+                        <td>{{ result[2] }}</td>
+
+                        <td>
+                            {% if result[1]|float >= 40 %}
+                                <span class="pass-status">PASS</span>
+                            {% else %}
+                                <span class="fail-status">FAIL</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                    <tr class="total-row">
+                        <td><strong>Total</strong></td>
+                        <td><strong>{{ totals.obtained }}</strong></td>
+                        <td><strong>{{ totals.maximum }}</strong></td>
+                        <td>Overall</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        {% if totals.maximum > 0 %}
+        <p class="percentage-display">
+            Semester Percentage:
+            {{ "%.2f"|format((totals.obtained / totals.maximum) * 100) }}%
+        </p>
+        {% endif %}
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="no-results">
+            Your results have not been published yet.
+        </p>
+
+    {% endif %}
+<div class="overall-summary">
+
+    <h2>Overall Academic Summary</h2>
+
+    {% set overall = namespace(obtained=0, maximum=0) %}
+
+    {% for result in results %}
+        {% set overall.obtained = overall.obtained + (result[1]|float) %}
+        {% set overall.maximum = overall.maximum + (result[2]|float) %}
+    {% endfor %}
+
+    <h3>Total Marks: {{ overall.obtained }} / {{ overall.maximum }}</h3>
+
+    {% if overall.maximum > 0 %}
+        <h3>
+            Overall Percentage:
+            {{ "%.2f"|format((overall.obtained / overall.maximum) * 100) }}%
+        </h3>
+    {% endif %}
+
+</div>
+</section>
+        <div class="download-area">
+    <a href="/download-result" class="download-button">
+        Download Result PDF
+    </a>
+    <button onclick="window.print()" class="print-btn">
+    Print Result
+</button>
+<a href="{{ url_for('student_profile') }}" class="download-btn">
+    My Profile
+</a>
+<a href="{{ url_for('change_password') }}" class="download-btn">
+    Change Password
+</a>
+<a href="{{ url_for('student_logout') }}" class="logout-button">
+    Logout
+</a>
+</div>
+        
+    </main>
+
+    <footer class="dashboard-footer">
+        © 2026 GradeSphere | All Rights Reserved
+    </footer>
+
+</body>
+</html>

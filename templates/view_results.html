@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeSphere | All Student Results</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="all-results-page">
+
+<header>
+    <img src="{{ url_for('static', filename='logo.webp') }}"
+         alt="College Logo">
+    <div class="college-info">
+        <h3>PSN INSTITUTE OF HIGHER EDUCATION AND RESEARCH</h3>
+        <p>All Student Results</p>
+        <form method="GET" action="{{ url_for('view_results') }}">
+    <input
+        type="text"
+        name="search"
+        placeholder="Enter Register Number"
+        value="{{ search }}"
+    >
+    <button type="submit">Search</button>
+    <a href="{{ url_for('view_results') }}">Clear</a>
+</form>
+    </div>
+</header>
+
+<main>
+    <div class="results-container">
+
+        <h2>All Student Results</h2>
+        <p class="results-subtitle">View and manage academic result records</p>
+
+        {% if results %}
+        <div class="results-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Result ID</th>
+                        <th>Register Number</th>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result[0] }}</td>
+                        <td>{{ result[1] }}</td>
+                        <td>{{ result[2] }}</td>
+                        <td>{{ result[3] }}</td>
+                        <td>{{ result[4] }} / 100</td>
+                        <td>{{ result[5] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <p class="no-results">No student results available.</p>
+        {% endif %}
+
+        <a href="{{ url_for('admin_dashboard') }}" class="results-back">
+            Back to Admin Dashboard
+        </a>
+
+    </div>
+</main>
+</body>
+</html>
