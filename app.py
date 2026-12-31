@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY")
+app.secret_key = os.getenv("SECRET_KEY", "gradesphere-local-secret-key")
 
 def get_db_connection():
     print("TiDB username received:", repr(os.getenv("DB_USER")))
@@ -260,6 +260,7 @@ def add_result():
 
     return render_template("add_result.html")
 
+
 @app.route("/edit-result", methods=["GET", "POST"])
 def edit_result():
     if "admin_id" not in session:
@@ -275,17 +276,29 @@ def edit_result():
         connection = get_db_connection()
         cursor = connection.cursor()
 
-        cursor.execute(
-            "UPDATE results SET marks = %s WHERE id = %s",
-            (marks, result_id)
-        )
+        try:
+            cursor.execute(
+                "UPDATE results SET marks = %s WHERE id = %s",
+                (marks, result_id)
+            )
 
-        connection.commit()
-        cursor.close()
-        connection.close()
+            connection.commit()
 
-        flash("Student result updated successfully!", "success")
-    return redirect(url_for("admin_dashboard"))
+            if cursor.rowcount == 0:
+                flash("Result ID not found!", "error")
+            else:
+                flash("Student result updated successfully!", "success")
+
+        except Exception as e:
+            connection.rollback()
+            print("EDIT RESULT ERROR:", repr(e))
+            flash("Unable to update result.", "error")
+
+        finally:
+            cursor.close()
+            connection.close()
+
+        return redirect(url_for("admin_dashboard"))
 
     return render_template("edit_result.html")
 
@@ -322,7 +335,7 @@ def delete_result(result_id):
     finally:
         cursor.close()
         connection.close()
-        
+
 @app.route("/delete-result", methods=["GET"])
 def delete_result_page():
     if "admin_id" not in session:
