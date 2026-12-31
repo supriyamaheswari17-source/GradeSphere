@@ -3148,4 +3148,30 @@ body:has(.login-box form[action*="admin-login"]) .login-box a:hover {
     .registered-students-page .registered-container h2 {
         font-size: 22px;
     }
+}.flash-message {
+    padding: 15px 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    animation: fadeIn 0.4s ease-in-out;
 }
+
+.flash-message.success {
+    background-color: #e8f7ee;
+    color: #16753c;
+    border: 1px solid #a5dfba;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+} 

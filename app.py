@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request, session, redirect, url_for,send_file
+from flask import Flask, render_template, request, session, redirect, url_for,send_file,flash
 from io import BytesIO
 
 from reportlab.lib import colors
@@ -218,6 +218,9 @@ def add_result():
         if marks < 0 or marks > 100 or semester < 1 or semester > 8:
             return "Invalid marks or semester."
 
+        connection = None
+        cursor = None
+
         try:
             connection = get_db_connection()
             cursor = connection.cursor()
@@ -229,25 +232,31 @@ def add_result():
             student = cursor.fetchone()
 
             if not student:
-                cursor.close()
-                connection.close()
                 return "Student register number not found."
 
             cursor.execute(
                 """INSERT INTO results
                 (student_id, subject, marks, max_marks, semester)
-                VALUES (%s, %s, %s, 100, %s)""",
-                (student[0], subject, marks, semester)
+                VALUES (%s, %s, 100, 100, %s)""",
+                (student[0], subject, semester)
             )
 
             connection.commit()
-            cursor.close()
-            connection.close()
 
-            return "Student result added successfully!"
+            flash("Student result added successfully!", "success")
+            return redirect(url_for("admin_dashboard"))
 
-        except Exception:
+        except Exception as e:
+            if connection:
+                connection.rollback()
+            print("ADD RESULT ERROR:", repr(e))
             return "Unable to save result. Please check the database."
+
+        finally:
+            if cursor:
+                cursor.close()
+            if connection:
+                connection.close()
 
     return render_template("add_result.html")
 
@@ -275,7 +284,8 @@ def edit_result():
         cursor.close()
         connection.close()
 
-        return "Result updated successfully!"
+        flash("Student result updated successfully!", "success")
+    return redirect(url_for("admin_dashboard"))
 
     return render_template("edit_result.html")
 
@@ -297,25 +307,22 @@ def delete_result(result_id):
         connection.commit()
 
         if cursor.rowcount == 0:
-            return "Result ID not found."
+            flash("Result ID not found!", "error")
+        else:
+            flash("Student result deleted successfully!", "success")
 
-        return "Student result deleted successfully!"
+        return redirect(url_for("admin_dashboard"))
 
     except Exception as e:
         connection.rollback()
         print("DELETE RESULT ERROR:", repr(e))
-        return "Unable to delete result."
+        flash("Unable to delete result.", "error")
+        return redirect(url_for("admin_dashboard"))
 
     finally:
         cursor.close()
         connection.close()
-@app.route("/delete-result", methods=["GET"])
-def delete_result_page():
-    if "admin_id" not in session:
-        return redirect(url_for("admin_login"))
-
-    return render_template("delete_result.html")
-
+        
 @app.route("/view-results")
 def view_results():
 
