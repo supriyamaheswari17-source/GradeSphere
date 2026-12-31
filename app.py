@@ -323,6 +323,13 @@ def delete_result(result_id):
         cursor.close()
         connection.close()
         
+@app.route("/delete-result", methods=["GET"])
+def delete_result_page():
+    if "admin_id" not in session:
+        return redirect(url_for("admin_login"))
+
+    return render_template("delete_result.html")
+
 @app.route("/view-results")
 def view_results():
 
