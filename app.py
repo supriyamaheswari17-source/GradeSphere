@@ -234,13 +234,12 @@ def add_result():
             if not student:
                 return "Student register number not found."
 
-            cursor.execute(
-                """INSERT INTO results
-                (student_id, subject, marks, max_marks, semester)
-                VALUES (%s, %s, 100, 100, %s)""",
-                (student[0], subject, semester)
-            )
-
+                cursor.execute(
+        """INSERT INTO results
+        (student_id, subject, marks, max_marks, semester)
+        VALUES (%s, %s, %s, 100, %s)""",
+        (student[0], subject, marks, semester)
+    )
             connection.commit()
 
             flash("Student result added successfully!", "success")
