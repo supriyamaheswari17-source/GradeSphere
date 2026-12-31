@@ -18,6 +18,7 @@ app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 
 def get_db_connection():
+    print("TiDB username received:", repr(os.getenv("DB_USER")))
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
         port=int(os.getenv("DB_PORT", 4000)),
